@@ -1,5 +1,16 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
+import { COMPANY_NAME_EN } from "@/lib/constants";
+import {
+  getSiteVerification,
+  OG_DESCRIPTION,
+  SITE_DESCRIPTION,
+  SITE_KEYWORDS,
+  SITE_NAME,
+  SITE_TITLE,
+  SITE_URL,
+  TWITTER_DESCRIPTION,
+} from "@/lib/seo";
 import "./globals.css";
 
 const spaceGrotesk = localFont({
@@ -45,42 +56,54 @@ const jetbrainsMono = localFont({
   fallback: ["SF Mono", "Fira Code", "ui-monospace", "monospace"],
 });
 
-const FAVICON_DATA_URI =
-  "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2338f2ff'/%3E%3Cstop offset='100%25' stop-color='%237c5cff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%2306070c'/%3E%3Cpath d='M18 16h8v24h18v8H18V16z' fill='url(%23g)'/%3E%3Ccircle cx='44' cy='22' r='5' fill='%2338f2ff'/%3E%3C/svg%3E";
+const verification = getSiteVerification();
 
 export const metadata: Metadata = {
-  title: "리우데브 (LEEWOO DEV) — 게임 & 웹 1인 개발 스튜디오",
-  description:
-    "게임과 웹, 혼자서 끝까지 만듭니다. 기획부터 인터랙티브 3D, 게임 개발, 웹 애플리케이션 배포까지 원스톱으로 완성하는 1인 개발 회사 리우데브(LEEWOO DEV).",
-  keywords: [
-    "리우데브",
-    "LEEWOO DEV",
-    "1인 개발 회사",
-    "게임 개발",
-    "웹 개발",
-    "Three.js",
-    "WebGL",
-    "인터랙티브 웹",
-    "Next.js",
-  ],
-  authors: [{ name: "LEEWOO DEV" }],
+  metadataBase: new URL(SITE_URL),
+  applicationName: SITE_NAME,
+  title: {
+    default: SITE_TITLE,
+    template: `%s | ${SITE_NAME}`,
+  },
+  description: SITE_DESCRIPTION,
+  keywords: SITE_KEYWORDS,
+  authors: [{ name: COMPANY_NAME_EN, url: SITE_URL }],
+  creator: COMPANY_NAME_EN,
+  publisher: COMPANY_NAME_EN,
+  category: "technology",
+  formatDetection: {
+    email: false,
+    address: false,
+    telephone: false,
+  },
+  alternates: {
+    canonical: "/",
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-video-preview": -1,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
+  },
   openGraph: {
     type: "website",
     locale: "ko_KR",
-    siteName: "LEEWOO DEV",
-    title: "리우데브 (LEEWOO DEV) — 게임 & 웹 1인 개발 스튜디오",
-    description:
-      "게임과 웹, 혼자서 끝까지 만듭니다. 빠른 의사결정과 직접 소통으로 완성도 높은 게임·웹 프로덕트를 제작합니다.",
+    url: "/",
+    siteName: SITE_NAME,
+    title: SITE_TITLE,
+    description: OG_DESCRIPTION,
   },
   twitter: {
     card: "summary_large_image",
-    title: "리우데브 (LEEWOO DEV)",
-    description: "게임과 웹, 혼자서 끝까지 만드는 1인 개발 스튜디오.",
+    title: SITE_TITLE,
+    description: TWITTER_DESCRIPTION,
   },
-  icons: {
-    icon: [{ url: FAVICON_DATA_URI, type: "image/svg+xml" }],
-    shortcut: [{ url: FAVICON_DATA_URI, type: "image/svg+xml" }],
-  },
+  ...(verification ? { verification } : {}),
 };
 
 export const viewport: Viewport = {

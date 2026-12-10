@@ -29,13 +29,13 @@ export default function Hero({ entered }: HeroProps) {
 
         <h1 id="hero-title" className="hero-title">
           <span className="hero-title-line">
-            <span className="hero-chars" aria-label={COMPANY_NAME_KO}>
+            <span className="sr-only">{COMPANY_NAME_KO}</span>
+            <span className="hero-chars" aria-hidden="true">
               {HERO_CHARS.map((char, idx) => (
                 <span
                   key={`${char}-${idx}`}
                   className="hero-char"
                   style={{ transitionDelay: `${0.08 + idx * 0.06}s` }}
-                  aria-hidden="true"
                 >
                   {char}
                 </span>
